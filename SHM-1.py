@@ -12,11 +12,10 @@ amp = 1.0
 
 # Defining a function to compute the y values for plotting
 def data_gen():
-    # time variable starting at 0 seconds
-    t = 0
     # plotting 1000 points iteratively
-    ctr = 0
     for ctr in range(numstep):
+        # Use the same timestamp for the wave values and the plotted point.
+        t = ctr * step
         # calculating the y value for each wave at a given time (1 Hz)
         y1 = amp*np.sin(2*np.pi*1*t)
         # SHM wave with twice the frequency
@@ -24,8 +23,6 @@ def data_gen():
         # SHM wave with a damping coefficient i.e. damped sine wave
         # (decay OR damping constant = 0.25)
         y3 = amp*np.sin(2*np.pi*1*t) * np.exp(-t*0.25)
-        # moving through time in 0.05 second intervals i.e. stepping through time
-        t += step
         yield t, y1, y2, y3
 
 # create a figure with three subplots and set the size of the window
